@@ -83,17 +83,20 @@ class BilanModel extends Model
 
         // Check if account already exists
         $exists = false;
-        foreach ($bilan['accounts'] as &$acc) {
-            if ($acc['code'] === $accountData['code']) {
-                $acc = array_merge($acc, $accountData);
+        $accounts = [];
+        foreach ($bilan['accounts'] as $account) {
+            $account = is_array($account) ? $account : iterator_to_array($account);
+            if ($account['code'] === $accountData['code']) {
+                $account = array_merge($account, $accountData);
                 $exists = true;
-                break;
             }
+            $accounts[] = $account;
         }
 
         if (!$exists) {
-            $bilan['accounts'][] = $accountData;
+            $accounts[] = $accountData;
         }
+        $bilan['accounts'] = $accounts;
 
         return $this->saveInitialBilan($bilan);
     }
@@ -106,9 +109,13 @@ class BilanModel extends Model
         $bilan = $this->getInitialBilan();
         if (!$bilan) return false;
 
-        $bilan['accounts'] = array_filter($bilan['accounts'], function($acc) use ($accountCode) {
-            return $acc['code'] !== $accountCode;
-        });
+        $accounts = [];
+        foreach ($bilan['accounts'] as $account) {
+            if ($account['code'] !== $accountCode) {
+                $accounts[] = $account;
+            }
+        }
+        $bilan['accounts'] = $accounts;
 
         return $this->saveInitialBilan($bilan);
     }
