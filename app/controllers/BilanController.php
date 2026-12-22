@@ -690,7 +690,8 @@ class BilanController extends Controller
         }
 
         // Total Passif
-        $html .= '<div style="background:#dc3545;color:white;padding:10px;text-align:center;font-size:14px;font-weight:bold;margin:10px 0;">';
+        $html .= '<div style="background-color:#ffe9e9;c
+        olor:#212529;border-left:4px solid #dc3545;padding:10px;text-align:center;font-size:14px;font-weight:bold;margin:10px 0;">';
         $html .= 'TOTAL PASSIF: ' . $formatValue($structure['passif']['total']);
         $html .= '</div>';
 
